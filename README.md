@@ -98,7 +98,20 @@ Azure Data Factory coordina la ingesta y la ejecución del procesamiento. Databr
 | Azure Key Vault | Gestión de secretos |
 | Managed Identities | Autenticación entre servicios |
 
+### Recursos desplegados en Azure
 
+Los siguientes son los nombres de los recursos utilizados en el entorno de desarrollo del proyecto:
+
+| Recurso | Nombre |
+|---|---|
+| Grupo de recursos | `rg-pede-liziac05-dev-cus-001` |
+| Azure Data Factory | `adf-pede-liziac-dev-cus-001` |
+| Azure Data Lake Storage Gen2 | `stpedeliziac05ldevcus001` |
+| Azure Key Vault | `kv-pede-liziac05-dev-001` |
+| Azure SQL Server | `sql-pede-liziac05-dev-cus-001` |
+| Azure SQL Database | `sqldb-andina-ventas-dev` |
+| Azure Databricks Workspace | `dbw-pede-liziac05-dev-cus-001` |
+| Databricks Access Connector | `ac-pede-liziac05-dev-cus-001` |
 
 ## 4. Arquitectura Lakehouse
 
