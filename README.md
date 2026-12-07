@@ -284,9 +284,7 @@ Se verificaron los siguientes controles del proyecto:
 | Eventos únicos | 34.530 de 35.043 |
 
 
-
-Los resultados fueron contrastados con los controles definidos para el caso de estudio.
-
+La tabla presenta una selección de indicadores representativos de los resultados obtenidos en el proyecto. Estos valores complementan los controles automatizados implementados en los notebooks, que incluyen validaciones adicionales sobre las tablas analíticas y la consistencia de los datos.
 
 
 ## 9. Estructura del repositorio
@@ -314,7 +312,7 @@ pf-andina-liziac05/
 │   │   ├── Captura de pantalla 2026-11-21 231510.png
 │   │   ├── Captura de pantalla 2026-11-22 140830.png
 │   │   ├── detalle_copia_sql_adls.png
-|   |   └── ejecucion_pipeline_maestro_2026-11-24.png
+│   │   └── ejecucion_pipeline_maestro_2026-11-24.png
 │   │
 │   ├── arquitectura/
 │   │   └── andina_arqui.jpg
