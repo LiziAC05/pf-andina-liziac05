@@ -2,7 +2,10 @@
   "name": "tg_pede_andina_0130",
   "properties": {
     "annotations": [
-      "proyecto:PF-Andina-Retail"
+      "proyecto:PF-Andina-Retail",
+      "entorno:dev",
+      "prioridad:principal",
+      "horario:diario-0130-Lima"
     ],
     "description": "Ejecución diaria del pipeline maestro Andina Retail",
     "pipelines": [
