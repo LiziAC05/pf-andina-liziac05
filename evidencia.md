@@ -91,9 +91,7 @@ La extensión E3 permite repetir la carga de una fecha sin duplicar los registro
 | `evidencias/e3/ejecucion_bronce.png` | Ejecución satisfactoria de la tarea Bronze para la fecha seleccionada. |
 
 
-
-La validación de conteos por fecha se realizó mediante consultas en Databricks. Los resultados de dichas consultas se documentan como parte de la comprobación de idempotencia.
-
+La validación de conteos por fecha se realizó mediante consultas en Databricks para las cinco tablas SQL. Se comprobó el reprocesamiento de la fecha `2026-11-22` y la conservación de los registros correspondientes a otras fechas de carga. El notebook contiene la lógica de validación mediante `_load_date`; sin embargo, este documento no incluye el detalle numérico de los conteos obtenidos durante dichas consultas.
 
 
 ## 6. Costos
