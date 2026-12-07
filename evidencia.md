@@ -107,8 +107,34 @@ La validación de conteos por fecha se realizó mediante consultas en Databricks
 
 Durante el 22 de noviembre de 2026, Azure Databricks representó el principal componente del costo de la plataforma, con un consumo acumulado de USD 8.36 sobre un total de USD 8.60. Esto evidencia que el procesamiento y la ejecución de cargas de datos fueron los componentes con mayor impacto económico durante el desarrollo del proyecto.
 
+## 7. Seguridad, identidades y acceso a datos
 
-## 7. Consideraciones
+Durante la revisión de la configuración de seguridad de Azure y Databricks se realizaron las siguientes verificaciones:
+
+### Azure Key Vault y Databricks
+
+- Se verificó la existencia del Key Vault `kv-pede-liziac05-dev-001`.
+- Se identificó el scope de secretos `kv-pede-liziac` en Databricks.
+- Se verificó la existencia de los secretos `pede-demo-secret` y `sqladmin-password`, sin exponer sus valores.
+
+### Databricks Access Connector
+
+- Se verificó el Access Connector `ac-pede-liziac05-dev-cus-001`.
+- El recurso se encuentra en estado `Succeeded` y utiliza una identidad administrada asignada por el sistema.
+- Se identificó una asignación de `EventGrid Contributor` a nivel del grupo de recursos. Esta asignación no equivale a permisos de lectura o escritura sobre los datos del Data Lake.
+
+### Unity Catalog y ubicaciones externas
+
+Se verificó la credencial de almacenamiento `cred-pede-liziac05-dev`, de tipo Managed Identity, asociada al Access Connector.
+
+Las ubicaciones externas `ext-pede-bronze`, `ext-pede-silver` y `ext-pede-gold` utilizan esta credencial. Las pruebas de conexión confirmaron las operaciones de lectura, listado, escritura, eliminación y comprobación de existencia de rutas.
+
+**Consideración sobre los permisos:** las pantallas revisadas no mostraron asignaciones explícitas de permisos en las ubicaciones externas ni en los esquemas. El catálogo `pede_dev` presenta el privilegio `BROWSE` para `account users`; este privilegio no concede por sí mismo acceso de lectura o escritura a las tablas.
+
+La prueba satisfactoria de la credencial de almacenamiento valida el acceso de la identidad utilizada por dicha credencial, pero no sustituye la revisión de los privilegios de los usuarios y grupos que consumen los datos.
+
+
+## 8. Consideraciones
 
 
 
