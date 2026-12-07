@@ -1,7 +1,12 @@
 {
   "name": "tg_pede_ingesta_0130",
   "properties": {
-    "annotations": [],
+    "annotations": [
+      "proyecto:PF-Andina-Retail",
+      "entorno:dev",
+      "prioridad:secundario",
+      "estado:detenido"
+    ],
     "pipelines": [
       {
         "parameters": {
