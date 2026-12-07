@@ -76,7 +76,7 @@ Este enfoque facilita la administración de permisos y reduce la exposición de 
 
 
 
-Los permisos se asignaron de acuerdo con las responsabilidades de cada servicio y los recursos a los que necesita acceder.
+Se configuraron identidades administradas para la autenticación entre los servicios y se verificó el acceso de la identidad asociada a la credencial de almacenamiento de Databricks. Sin embargo, la revisión realizada no permitió confirmar de manera integral los privilegios efectivos asignados a todos los usuarios y grupos consumidores de los datos. Por ello, la validación de la autenticación entre servicios se distingue de la comprobación de los permisos de acceso de los usuarios.
 
 
 
