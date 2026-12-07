@@ -299,9 +299,27 @@ Se verificaron los conteos por `_load_date` para las cinco tablas y se comprobó
 
 La validación se basó en la comparación de conteos de registros, no en una comparación de hashes o identidad fila por fila.
 
+## 8. Criterio operativo: ejecución controlada
+
+**Criterio:** mantener los procesos programados detenidos o en pausa mientras no se requiera una ejecución operativa.
+
+**Implementación y estado verificado:**
+
+- El pipeline maestro `pl_pede_andina_diario` se encuentra publicado y validado.
+- El trigger principal `tg_pede_andina_0130` permanece detenido.
+- El trigger secundario `tg_pede_ingesta_0130`, destinado a ejecutar independientemente el pipeline de ingesta, también permanece detenido.
+- El Job horario `job-pede-andina-e4-horario` permanece en pausa.
+
+**Justificación:**
+
+La separación entre publicación, validación y activación de los procesos programados permite controlar cuándo se ejecutan las cargas y evitar ejecuciones automáticas no requeridas.
+
+El pipeline maestro puede utilizarse para coordinar la ingesta y el procesamiento cuando se requiera una ejecución controlada. Mantener detenidos los triggers evita que la programación diaria o secundaria inicie procesos de manera automática.
+
+Esta decisión también permite controlar el consumo de recursos y los costos asociados a Azure Databricks y los demás servicios de la plataforma.
 
 
-## 8. Consideraciones finales
+## 9. Consideraciones finales
 
 
 
